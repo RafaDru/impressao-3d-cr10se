@@ -1,0 +1,58 @@
+{
+  "timestamp": "2026-06-03T22:28:30.780366",
+  "session": "2026-06-03",
+  "print_file": "PARAFUSO_INVERTIDO_OTIMIZADO.gcode",
+  "metrics": {
+    "stalls": 0,
+    "layers": 64,
+    "watchdog_active": false,
+    "watchdog_captures": 0,
+    "scores": {
+      "bed_mesh": "OK",
+      "pressure_advance": "OK",
+      "temperature": "OK"
+    }
+  },
+  "learnings": [
+    {
+      "area": "PTFE Tube",
+      "finding": "Tubo PTFE original degradou a 240°C (temp default do gcode_macro.cfg)",
+      "fix": "Trocado por peça do vizinho. default_extruder_temp corrigido de 240 para 215°C",
+      "impact": "Resolveu entupimentos recorrentes. ESSENCIAL manter abaixo de 220°C para PLA"
+    },
+    {
+      "area": "Inicio de Impressão",
+      "finding": "WebSocket API (opGcodeFile) falha ~50% das vezes",
+      "fix": "Usar tela da CR-10 SE (100% confiável) ou Klipper socket API via SSH + Python remoto",
+      "impact": "Upload via upload_big.py + iniciar pela tela = fluxo mais robusto"
+    },
+    {
+      "area": "Orientação da Peça",
+      "finding": "PARAFUSO original precisava de suportes na orientação original",
+      "fix": "Re-fatiado com --rotate-x 180 (base na mesa, rosca p/cima), eliminou suportes",
+      "impact": "Peça mais limpa, menos material, sem marcas de suporte"
+    },
+    {
+      "area": "Bed Mesh",
+      "finding": "Sem BED_MESH_CALIBRATE, primeira camada falha em mesas irregulares",
+      "fix": "Injetado automaticamente no início de todo GCode via gcode_optimizer.py",
+      "impact": "Adesão de primeira camada resolvida"
+    },
+    {
+      "area": "Pressure Advance",
+      "finding": "PA em 0.040 (padrão) causava blobs em cantos",
+      "fix": "Ajustado para 0.030 via SET_PRESSURE_ADVANCE ADVANCE=0.030",
+      "impact": "Cantos mais precisos, menos artefatos"
+    },
+    {
+      "area": "Watchdog (Câmera)",
+      "finding": "Start-Process no Windows não mantém processo Python em background",
+      "fix": "Watchdog corrigido (indentação try/except) e pipeline agora instrui terminal separado",
+      "impact": "Monitoramento em tempo real na próxima impressão"
+    }
+  ],
+  "code_optimizations": [
+    {
+      "script": "gcode_optimizer.py",
+      "change": "Injeção automática de BED_MESH_CALIBRATE + SET_PRESSURE_ADVANCE",
+      "status": 

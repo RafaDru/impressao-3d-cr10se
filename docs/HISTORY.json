@@ -1,0 +1,42 @@
+{
+  "print_history": [
+    {
+      "timestamp": "2026-06-03T22:22:41.029115",
+      "file": "PARAFUSO_INVERTIDO_OTIMIZADO.gcode",
+      "status": "CONCLUIDO",
+      "layers": 64,
+      "stalls": 0,
+      "scores": {
+        "bed_mesh": "OK",
+        "pa": "OK",
+        "temp": "OK"
+      }
+    },
+    {
+      "timestamp": "?",
+      "file": "holder-camera-cr-10-se_base_OTIMIZADO.gcode",
+      "status": "?",
+      "layers": 99,
+      "stalls": 0,
+      "scores": {
+        "bed_mesh": "?",
+        "pa": "?",
+        "temp": "?"
+      }
+    },
+    {
+      "timestamp": "2026-06-04T11:02:00",
+      "file": "holder-camera-cr-10-se_base_OTIMIZADO.gcode",
+      "status": "INTERROMPIDA - superficie irregular",
+      "layers": 0,
+      "stalls": 0,
+      "scores": {
+        "bed_mesh": "?",
+        "pa": "?",
+        "temp": "?"
+      }
+    }
+  ],
+  "total_prints": 3,
+  "last_updated": "2026-06-04T11:10:19.851458"
+}

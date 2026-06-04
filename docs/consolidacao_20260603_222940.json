@@ -1,0 +1,136 @@
+{
+  "timestamp": "2026-06-03T22:29:40.287127",
+  "session": "2026-06-03",
+  "print_file": "PARAFUSO_INVERTIDO_OTIMIZADO.gcode",
+  "metrics": {
+    "stalls": 0,
+    "layers": 64,
+    "watchdog_active": false,
+    "watchdog_captures": 0,
+    "scores": {
+      "bed_mesh": "OK",
+      "pressure_advance": "OK",
+      "temperature": "OK"
+    }
+  },
+  "learnings": [
+    {
+      "area": "PTFE Tube",
+      "finding": "Tubo PTFE original degradou a 240°C (temp default do gcode_macro.cfg)",
+      "fix": "Trocado por peça do vizinho. default_extruder_temp corrigido de 240 para 215°C",
+      "impact": "Resolveu entupimentos recorrentes. ESSENCIAL manter abaixo de 220°C para PLA"
+    },
+    {
+      "area": "Inicio de Impressão",
+      "finding": "WebSocket API (opGcodeFile) falha ~50% das vezes",
+      "fix": "Usar tela da CR-10 SE (100% confiável) ou Klipper socket API via SSH + Python remoto",
+      "impact": "Upload via upload_big.py + iniciar pela tela = fluxo mais robusto"
+    },
+    {
+      "area": "Orientação da Peça",
+      "finding": "PARAFUSO original precisava de suportes na orientação original",
+      "fix": "Re-fatiado com --rotate-x 180 (base na mesa, rosca p/cima), eliminou suportes",
+      "impact": "Peça mais limpa, menos material, sem marcas de suporte"
+    },
+    {
+      "area": "Bed Mesh",
+      "finding": "Sem BED_MESH_CALIBRATE, primeira camada falha em mesas irregulares",
+      "fix": "Injetado automaticamente no início de todo GCode via gcode_optimizer.py",
+      "impact": "Adesão de primeira camada resolvida"
+    },
+    {
+      "area": "Pressure Advance",
+      "finding": "PA em 0.040 (padrão) causava blobs em cantos",
+      "fix": "Ajustado para 0.030 via SET_PRESSURE_ADVANCE ADVANCE=0.030",
+      "impact": "Cantos mais precisos, menos artefatos"
+    },
+    {
+      "area": "Watchdog (Câmera)",
+      "finding": "Start-Process no Windows não mantém processo Python em background",
+      "fix": "Watchdog corrigido (indentação try/except) e pipeline agora instrui terminal separado",
+      "impact": "Monitoramento em tempo real na próxima impressão"
+    }
+  ],
+  "code_optimizations": [
+    {
+      "script": "gcode_optimizer.py",
+      "change": "Injeção automática de BED_MESH_CALIBRATE + SET_PRESSURE_ADVANCE",
+      "status": "✅ Implementado"
+    },
+    {
+      "script": "upload_big.py",
+      "change": "Upload via SSH pipe com base64 (lida com arquivos grandes sem buffer)",
+      "status": "✅ Implementado"
+    },
+    {
+      "script": "klipper_socket.py",
+      "change": "Comunicação direta com Klipper via Unix Socket (JSON-RPC com prefixo 4 bytes)",
+      "status": "✅ Implementado (testes pendentes durante impressão)"
+    },
+    {
+      "script": "print_watchdog.py",
+      "change": "Monitoramento híbrido OpenCV (stall, spaghetti) + LLM opcional",
+      "status": "✅ Implementado (corrigido indentação try/except)"
+    },
+    {
+      "script": "print_watchdog.py",
+      "change": "Logging para arquivo watchdog_log.txt + try/except em cada ciclo",
+      "status": "✅ Implementado"
+    },
+    {
+      "script": "pipeline.py",
+      "change": "Pipeline unificado: STL → slice → otimiza → analisa → upload → inicia → monitora",
+      "status": "✅ Implementado"
+    },
+    {
+      "script": "prusa-slicer-console.exe",
+      "change": "Fatiamento via CLI com --load config.ini e --rotate-x N",
+      "status": "✅ Validado (funcional sem GPU)"
+    }
+  ],
+  "process_improvements": [
+    {
+      "area": "Regra de Ouro",
+      "change": "Nenhum arquivo imprime sem passar pelo pipeline.py",
+      "priority": "ALTA"
+    },
+    {
+      "area": "Pré-impressão",
+      "change": "Sempre verificar: BED_MESH, PA, temperatura < 220°C, brim p/ peças pequenas",
+      "priority": "ALTA"
+    },
+    {
+      "area": "Início da Impressão",
+      "change": "Upload via upload_big.py → iniciar pela TELA (não via WebSocket)",
+      "priority": "ALTA"
+    },
+    {
+      "area": "Monitoramento",
+      "change": "Watchdog em terminal VISÍVEL (não Start-Process background)",
+      "priority": "MÉDIA"
+    },
+    {
+      "area": "Pós-impressão",
+      "change": "Rodar consolidate.py após cada impressão para registrar aprendizado",
+      "priority": "ALTA"
+    },
+    {
+      "area": "Manutenção",
+      "change": "Verificar PTFE tube a cada 50h de impressão",
+      "priority": "MÉDIA"
+    },
+    {
+      "area": "Filamento",
+      "change": "Secar PLA úmido a 50°C por 4-6h antes de usar",
+      "priority": "BAIXA"
+    }
+  ],
+  "next_steps": [
+    "[PENDENTE] Testar watchdog em terminal separado (corrigido)",
+    "1. Inspecionar visualmente PARAFUSO_INVERTIDO (verificar se inversão eliminou suportes)",
+    "2. Validar encaixe das 3 peças: BASE + CLIPS + PARAFUSO",
+    "3. Se entupimentos NÃO voltaram → PTFE novo está OK",
+    "4. Testar watchdog em terminal separado na próxima impressão",
+    "5. Se qualidade boa, considerar pipeline como padrão para todos os futuros prints"
+  ]
+}

@@ -1,0 +1,3 @@
+# requirements.txt - Dependências para o script de comunicação com a impressora
+
+websockets>=10.0
